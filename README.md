@@ -24,6 +24,7 @@ Content lives in `_data` and `_config.yml`; `index.html` is the only template.
 | `_data/authors.yml` | Co-author names and homepages, keyed by id |
 | `_data/news.yml` | Optional; the News section only renders when non-empty |
 | `_includes/icons.html` | Inline SVG sprite, referenced as `<use href="#i-name">` |
+| `assets/Resume.pdf` | Current résumé PDF; replace this file to update all résumé links |
 
 A publication entry supports `title`, `venue`, `awards`, `description`,
 `project_page`, `pdf`, `arxiv`, `github`, `image`, and `image_mouseover` (a video
