@@ -1,0 +1,20 @@
+# Unpublished projects, shown above Publications. Keep venues and co-authors
+# off this list until the work is public.
+- id: geofixer
+  title: "GeoFixer: Restoring Novel-Trajectory Renderings of Driving Scenes in Geometric Latent Space"
+  description: >-
+    Gaussian-splatting renderings of driving scenes break down one lane away from the recorded
+    path, because their 3D geometry is missing or wrong. GeoFixer restores them in a compact
+    geometric latent from a frozen geometry foundation model, and uses latent bridge matching to
+    correct the front cameras jointly.
+  authors:
+    - arpitvaghela
+  # Two renderings of the same frame, compared with a slider: before on the left, after on the right.
+  compare:
+    before: geofixer_street_gaussians_6m.jpg
+    before_label: Street Gaussians
+    after: geofixer_restored_6m.jpg
+    after_label: GeoFixer
+    width: 660
+    height: 436
+    caption: The same frame rendered 6 m to the left of the recorded path.

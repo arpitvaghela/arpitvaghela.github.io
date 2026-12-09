@@ -224,6 +224,113 @@ strong, b { font-weight: 600; }
   margin: 0 0 clamp(20px, 2.6vw, 30px);
 }
 
+/* --- ongoing work --------------------------------------------- */
+
+/* One project per row: the comparison leads at close to the renderer's native
+   672 px, so the frames are not upscaled into mush; the text follows below. */
+.project { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(16px, 2.2vw, 22px); }
+.project + .project { margin-top: clamp(34px, 4.6vw, 52px); }
+.project__figure { margin: 0; max-width: 700px; }
+
+.compare-frame {
+  background: var(--plate);
+  border: 1px solid var(--rule-soft);
+  border-radius: 3px;
+  padding: 5px;
+}
+
+/* Before fills the box; after sits on top and is clipped from the left edge to
+   the divider, so the divider at --pos shows before | after. Without the
+   script the split simply rests at the halfway mark. */
+.compare {
+  --pos: 50%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  touch-action: pan-y;
+}
+.compare img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+.compare__after {
+  position: absolute; inset: 0;
+  height: 100%; object-fit: cover;
+  clip-path: inset(0 0 0 var(--pos));
+}
+
+/* The range input is the control: invisible, stretched over the frame, so mouse,
+   touch and arrow keys all work natively. The handle only draws it. */
+.compare__range {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  margin: 0; opacity: 0;
+  cursor: ew-resize;
+  -webkit-appearance: none; appearance: none;
+}
+
+.compare__handle {
+  position: absolute; top: 0; bottom: 0;
+  left: var(--pos);
+  width: 2px; margin-left: -1px;
+  background: #fff;
+  box-shadow: 0 0 0 .5px rgba(28, 27, 22, .3);
+  pointer-events: none;
+}
+.compare__handle svg {
+  position: absolute; top: 50%; left: 50%;
+  width: 34px; height: 34px;
+  margin: -17px 0 0 -17px;
+  padding: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid #fff;
+  fill: none; stroke: #fff; stroke-width: 2.2;
+  stroke-linecap: round; stroke-linejoin: round;
+  box-shadow: 0 1px 4px rgba(28, 27, 22, .28);
+  transition: transform .16s ease;
+}
+.compare__range:hover ~ .compare__handle svg { transform: scale(1.08); }
+.compare__range:focus-visible ~ .compare__handle svg { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Labels name each side; each fades once the divider has nearly covered it. */
+.compare__tag {
+  position: absolute; bottom: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 250, 250, .9);
+  font-family: var(--sans);
+  font-size: 12px; font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+  pointer-events: none;
+  transition: opacity .16s ease;
+}
+.compare__tag--before { left: 10px; }
+.compare__tag--after { right: 10px; }
+.compare__tag.is-covered { opacity: 0; }
+
+.project__caption {
+  font-family: var(--sans);
+  font-size: 12.5px; line-height: 1.5;
+  color: var(--ink-3);
+  margin-top: 8px;
+}
+
+.project__body { max-width: var(--measure); }
+.project__title {
+  font-size: clamp(20px, 2.3vw, 23px);
+  font-weight: 500;
+  line-height: 1.26;
+  letter-spacing: -.016em;
+  margin: 0 0 7px;
+}
+.project__desc { font-size: 15px; color: var(--ink-2); margin: 10px 0 0; }
+
+@media (max-width: 620px) {
+  .compare__tag { bottom: 7px; font-size: 11px; padding: 2px 7px; }
+  .compare__tag--before { left: 7px; }
+  .compare__tag--after { right: 7px; }
+  .compare__handle svg { width: 30px; height: 30px; margin: -15px 0 0 -15px; padding: 6px; }
+}
+
 /* --- publications -------------------------------------------- */
 
 .pub {

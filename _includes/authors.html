@@ -1,0 +1,8 @@
+{%- comment -%} Author line for a publication or project. Pass ids=<list of author ids>. {%- endcomment -%}
+<p class="pub__authors">
+  {% for author_id in include.ids %}{% assign author = site.data.authors[author_id] %}{%- capture name -%}
+  {{ author.first_name }}{% if author.middle_name %} {{ author.middle_name }}{% endif %} {{ author.last_name }}
+  {%- endcapture -%}
+  {% if author.is_me %}<span class="me">{{ name | strip }}</span>{% elsif author.website %}<a href="{{ author.website }}">{{ name | strip }}</a>{% else %}{{ name | strip }}{% endif %}{% unless forloop.last %}, {% endunless %}
+  {% endfor %}
+</p>

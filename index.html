@@ -93,6 +93,48 @@ layout: null
 </section>
 {% endif %}
 
+{% if site.data.ongoing and site.data.ongoing.size > 0 %}
+<section class="section" id="ongoing">
+  <div class="wrap">
+    <p class="section__eyebrow">In progress</p>
+    <h2 class="section__title">Ongoing work</h2>
+
+    {% for project in site.data.ongoing %}
+    <article class="project">
+      {% if project.compare %}{% assign c = project.compare %}
+      <figure class="project__figure">
+        <div class="compare-frame">
+          <div class="compare" style="--pos: 50%">
+            <img class="compare__before" src="{{ '/images/' | append: c.before | relative_url }}"
+                 width="{{ c.width }}" height="{{ c.height }}" loading="lazy"
+                 alt="{{ c.before_label }} rendering, with smeared buildings and floaters">
+            <img class="compare__after" src="{{ '/images/' | append: c.after | relative_url }}"
+                 width="{{ c.width }}" height="{{ c.height }}" loading="lazy"
+                 alt="{{ c.after_label }} restoration of the same frame">
+            <span class="compare__tag compare__tag--before" aria-hidden="true">{{ c.before_label }}</span>
+            <span class="compare__tag compare__tag--after" aria-hidden="true">{{ c.after_label }}</span>
+            <input class="compare__range" type="range" min="0" max="100" value="50"
+                   aria-label="Share of the frame showing {{ c.before_label }}; the rest shows {{ c.after_label }}">
+            <span class="compare__handle" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M9.5 7 4.5 12l5 5M14.5 7l5 5-5 5"/></svg>
+            </span>
+          </div>
+        </div>
+        <figcaption class="project__caption">{{ c.caption }}<span class="compare__hint" hidden> Drag the divider to compare.</span></figcaption>
+      </figure>
+      {% endif %}
+
+      <div class="project__body">
+        <h3 class="project__title">{{ project.title }}</h3>
+        {% include authors.html ids=project.authors %}
+        {% if project.description %}<p class="project__desc">{{ project.description }}</p>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
 <section class="section" id="publications">
   <div class="wrap">
     <p class="section__eyebrow">Research</p>
@@ -120,13 +162,7 @@ layout: null
 
         <p class="pub__venue"><span class="pub__venue-name">{{ publication.venue }}</span>{% for award in publication.awards %}<span class="pub__award">{{ award }}</span>{% endfor %}</p>
 
-        <p class="pub__authors">
-          {% for author_id in publication.authors %}{% assign author = site.data.authors[author_id] %}{%- capture name -%}
-          {{ author.first_name }}{% if author.middle_name %} {{ author.middle_name }}{% endif %} {{ author.last_name }}
-          {%- endcapture -%}
-          {% if author.is_me %}<span class="me">{{ name | strip }}</span>{% elsif author.website %}<a href="{{ author.website }}">{{ name | strip }}</a>{% else %}{{ name | strip }}{% endif %}{% unless forloop.last %}, {% endunless %}
-          {% endfor %}
-        </p>
+        {% include authors.html ids=publication.authors %}
 
         {% if publication.description %}<p class="pub__desc">{{ publication.description }}</p>{% endif %}
 
